@@ -1,0 +1,375 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{pifont}
+\usetheme{Madrid}
+
+\definecolor{visiniu}{rgb}{0.5,0,0.13}
+\setbeamercolor{structure}{fg=visiniu}
+\setbeamercolor{frametitle}{fg=white,bg=visiniu}
+\setbeamercolor{title}{fg=white,bg=visiniu}
+\setbeamercolor{item}{fg=visiniu}
+\setbeamercolor{block title}{fg=white,bg=visiniu}
+\setbeamercolor{block body}{bg=white}
+
+\title[Criptografie \& Optimizări]{Algoritmi Criptografici}
+\author{Daichendt Ioana-Patricia}
+\institute{Facultatea de Calculatoare, UPT}
+\date{Iunie 2025}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+% ----------------------------
+\section{Algoritmul RSA}
+% ----------------------------
+
+\begin{frame}{RSA - Ce este?}
+\begin{itemize}
+  \item RSA este un algoritm de criptare \textbf{asimetrica}, ceea ce înseamnă că folosește două chei diferite: una publică și una privată.
+  \item Este folosit pentru criptare și semnături digitale.
+  \item A fost creat în 1977 de Ron Rivest, Adi Shamir și Leonard Adleman.
+  \item \textbf{Ideea principală:} este ușor să înmulțești două numere prime mari, dar foarte greu să le deduci din produsul lor.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{RSA - Intuiție generală}
+\begin{itemize}
+  \item Gândește-te la o cutie cu două chei:
+  \begin{itemize}
+    \item Una care \textbf{încuie} (criptare - cheia publică)
+    \item Alta care \textbf{descuie} (decriptare - cheia privată)
+  \end{itemize}
+  \item Oricine poate trimite un mesaj criptat, dar doar destinatarul cu cheia privată îl poate citi.
+\end{itemize}
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{rsa-concept.png}
+\end{center}
+\end{frame}
+
+\begin{frame}{RSA - Pași}
+\begin{enumerate}
+  \item Alegem două numere prime $p$ și $q$.\\
+        \textit{(Numere prime mici pentru exemplu: ușor de lucrat cu ele)}
+  \item Înmulțim: $n = p \cdot q$.\\
+        \textit{(n este modulul comun pentru ambele chei)}
+  \item Calculăm $\varphi(n) = (p-1)(q-1)$.\\
+        \textit{(Funcția Euler - folosită pentru a găsi cheia privată)}
+  \item Alegem un număr $e$ coprim cu $\varphi(n)$.\\
+        \textit{(e este exponentul public, de obicei un număr mic și impar)}
+  \item Calculăm $d$ astfel încât $e \cdot d\mod \varphi(n) \equiv 1 $.\\
+        \textit{(d este cheia privată, invers modular al lui e)}
+\end{enumerate}
+\textbf{Chei:} $(n,e)$ este publică, $(n,d)$ este privată.
+\end{frame}
+
+\begin{frame}{RSA - Cum se folosește?}
+\begin{itemize}
+  \item \textbf{Criptare:} $c = m^e \mod n$ \hfill (folosește cheia publică)
+  \item \textbf{Decriptare:} $m = c^d \mod n$ \hfill (folosește cheia privată)
+\end{itemize}
+\vspace{1em}
+\begin{block}{Pașii procesului RSA:}
+\begin{enumerate}
+  \item Selectează două numere prime $p$ și $q$.
+  \item Calculează $n = p \cdot q$ și $\varphi(n) = (p - 1)(q - 1)$.
+  \item Alege $e$ astfel încât $1 < e < \varphi(n)$ și $\gcd(e, \varphi(n)) = 1$.
+  \item Calculează cheia privată $d$ astfel încât $e \cdot d\mod \varphi(n) \equiv 1 $.
+  \item \textbf{Cheia publică:} $(n, e)$
+  \item \textbf{Cheia privată:} $(n, d)$
+  \item \textbf{Criptare:} $c = m^e \mod n$, \textbf{Decriptare:} $m = c^d \mod n$
+\end{enumerate}
+\end{block}
+\end{frame}
+
+
+
+
+\begin{frame}{RSA - Exemplu}
+\begin{itemize}
+  \item $p = 3$, $q = 11$ \Rightarrow $n = 3 \cdot 11 = 33$, $\varphi(n) = (3-1)(11-1) = 2 \cdot 10 = 20$
+  \item Alegem $e = 3$ \Rightarrow $\gcd(3,20) = 1$ (condiție îndeplinită)
+  \item Găsim $d$ astfel încât $3 \cdot d \mod 20 \equiv 1 $ \Rightarrow $d = 7$ (deoarece $3 \cdot 7 = 21$, iar $21 \mod 20 = 1$)
+  \item Mesaj: $m = 4$
+  \item Criptare: $c = m^e \mod n = 4^3 \mod 33 = 64 \mod 33 = 31$
+  \item Decriptare: $m = c^d \mod n = 31^7 \mod 33$
+  \begin{itemize}
+    \item $31^7 \mod 33 = 27.512.614.111$ \mod 33 = 4$
+  \end{itemize}
+  \item Rezultat final: $m = 4$ \ding{51}
+  
+\end{itemize}
+\end{frame}
+
+\begin{frame}{RSA - Diagrama procesului}
+\begin{center}
+  \includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{RSA-algorithm-main-components-and-processes.png}
+\end{center}
+\end{frame}
+
+\begin{frame}{RSA - De ce funcționează?}
+\begin{itemize}
+  \item Teorema lui Euler spune că dacă $\gcd(m, n) = 1$ atunci:
+  \[ m^{\varphi(n)} \equiv 1 \mod n \]
+  \item Din construcție, $ed \equiv 1 \mod \varphi(n)$ \Rightarrow $m^{ed} \equiv m \mod n$
+  \item Deci: decriptarea reface exact mesajul original.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{RSA - Securitate și aplicații}
+\begin{itemize}
+  \item \textbf{Siguranța} RSA se bazează pe faptul că factorizarea unui număr mare $n = p \cdot q$ este foarte dificilă.
+  \item \textbf{Aplicații:} semnături digitale, criptarea emailurilor, HTTPS, autentificare SSH, PGP.
+  \item \textbf{Recomandare:} folosește chei de minim 2048 biți.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{RSA - Rezumat}
+\begin{itemize}
+  \item \textbf{Generare chei:} Alege $p$, $q$, calculează $n$ și $\varphi(n)$.
+  \item \textbf{Public:} cheia $(n,e)$ — oricine o poate folosi pentru criptare.
+  \item \textbf{Privat:} cheia $(n,d)$ — doar posesorul o poate folosi pentru decriptare.
+  \item \textbf{Criptare:} $c = m^e \mod n$
+  \item \textbf{Decriptare:} $m = c^d \mod n$
+\end{itemize}
+\end{frame}
+
+% ----------------------------
+\section{Algoritmul DSA}
+% ----------------------------
+
+\begin{frame}{DSA - Ce este?}
+\begin{itemize}
+  \item DSA (Digital Signature Algorithm) este un algoritm bazat pe criptografie cu cheie publică.
+  \item Nu criptează mesaje, ci semnează digital pentru a garanta autenticitatea și integritatea.
+  \item A fost propus de NIST în 1991 și este parte din standardul DSS (Digital Signature Standard).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{DSA - Ce este?}
+\begin{itemize}
+  \item Daca Alice vrea sa ii trimita un mesaj lui Bob, ambele chei trebuie sa fie la Bob
+  \end{itemize}
+\begin{center}
+  \includegraphics[width=0.9\textwidth]{alice.png}
+\end{center}
+\end{frame}
+
+\begin{frame}{DSA - Noțiuni și parametri}
+\begin{itemize}
+  \item \textbf{Parametri globali:}
+  \begin{itemize}
+    \item $p$: prim mare
+    \item $q$: divizor prim al $p-1$ (ex. 160 biți)
+    \item $g$: generator $g = h^{(p-1)/q} \mod p$
+  \end{itemize}
+  \item \textbf{Cheia privată:} $x$ (aleatoriu în $[1, q-1]$)
+  \item \textbf{Cheia publică:} $y = g^x \mod p$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{DSA - Procesul de semnare}
+\begin{enumerate}
+  \item Alege un număr aleatoriu $k \in [1, q-1]$ (unic pentru fiecare semnătură)
+  \item Calculează $r = (g^k \mod p) \mod q$
+  \item Calculează hash-ul mesajului: $h = H(m)$
+  \item Calculează $s = k^{-1}(h + x \cdot r) \mod q$
+  \item Semnătura este perechea $(r, s)$
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{DSA - Verificarea semnăturii}
+\begin{enumerate}
+  \item Verifică dacă $r, s \in [1, q-1]$
+  \item Calculează $w = s^{-1} \mod q$
+  \item Calculează hash-ul mesajului: $h = H(m)$
+  \item $u_1 = h \cdot w \mod q$, $u_2 = r \cdot w \mod q$
+  \item $v = ((g^{u_1} \cdot y^{u_2}) \mod p) \mod q$
+  \item Semnătura este validă dacă $v = r$
+\end{enumerate}
+\end{frame}
+
+
+\begin{frame}{Vizualizare proces}
+\begin{itemize}
+  \item \textbf{M} -- Plaintext (mesajul original)
+  \item \textbf{H} -- Hash function (funcția hash utilizată)
+  \item \textbf{h} -- Hash digest (rezultatul funcției hash)
+  \item \textbf{+} -- Combină mesajul și digestul într-un pachet
+  \item \textbf{E} -- Encryption (semnare digitală)
+  \item \textbf{D} -- Decryption (verificarea semnăturii)
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.9\textwidth]{ds_process-DSA_Algorithm.png}
+\end{center}
+\end{frame}
+
+\begin{frame}{DSA - Algoritmul în detaliu}
+\textbf{Scop:} semnătură digitală — autentificarea autorului și integritatea mesajului.
+
+\begin{itemize}
+  \item \textbf{Parametri globali:} primesc $p$, $q$ și $g$:
+  \begin{itemize}
+    \item $p$: număr prim mare
+    \item $q$: divizor al $p-1$ (prim mai mic)
+    \item $g$: element generativ $g = h^{(p-1)/q} \mod p $
+  \end{itemize}
+  \item \textbf{Cheia privată:} $x \in \{1,\dots,q-1\}$ aleasă aleator
+  \item \textbf{Cheia publică:} $y = g^x \mod p$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{DSA - Semnare și verificare}
+\textbf{Mesaj:} $m$ (orice șir de caractere)
+
+
+\begin{block}{1. Semnarea:}
+\begin{enumerate}
+  \item Se alege aleator $k \in \{1,\dots,q-1\}$
+  \item Se calculează $r = (g^k \mod p) \mod q$
+  \item Se calculează hash-ul $H(m)$ (de obicei SHA-1 sau SHA-256)
+  \item Se calculează $s = k^{-1}(H(m) + xr) \mod q$
+  \item Semnătura este $(r, s)$
+\end{enumerate}
+\end{block}
+
+
+\begin{block}{2. Verificarea:}
+\begin{enumerate}
+  \item Se verifică dacă $r,s \in (0,q)$
+  \item Se calculează $w = s^{-1} \mod q$
+  \item $u_1 = H(m) \cdot w \mod q$, $u_2 = r \cdot w \mod q$
+  \item $v = ((g^{u_1} \cdot y^{u_2}) \mod p) \mod q$
+  \item Dacă $v = r$, semnătura este validă
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{DSA - Exemplu}
+\begin{itemize}
+  \item $p = 23$, $q = 11$, $g = 4$
+  \item Cheie privată: $x = 6$, Cheie publică: $y = g^x \mod p = 4^6 \mod 23 = 2$
+  \item Mesaj: $m = \text{“salut”}$, $H(m) = 8$ (hash fictiv)
+  \item Alegem $k = 3$ aleator
+  \item $r = (g^k \mod p) \mod q = (4^3 \mod 23) \mod 11 = 18 \mod 11 = 7$
+  \item $s = k^{-1}(H(m) + xr) \mod q = 4 \cdot (8 + 6 \cdot 7) \mod 11 = 4 \cdot 50 \mod 11 = 200 \mod 11 = 2$
+  \item Semnătura este $(r, s) = (7, 2)$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{DSA - Verificare exemplu}
+\begin{itemize}
+  \item $w = s^{-1} \mod q = 2^{-1} \mod 11 = 6$
+  \item $u_1 = H(m) \cdot w \mod q = 8 \cdot 6 \mod 11 = 4$
+  \item $u_2 = r \cdot w \mod q = 7 \cdot 6 \mod 11 = 9$
+  \item $v = ((g^{u_1} \cdot y^{u_2}) \mod p) \mod q = ((4^4 \cdot 2^9) \mod 23) \mod 11$
+  \item $4^4 = 256 \mod 23 = 3$, $2^9 = 512 \mod 23 = 6$, $3 \cdot 6 = 18$, $18 \mod 11 = 7$
+  \item $v = 7 = r$ \Rightarrow Semnătura este valida \ding{51}
+\end{itemize}
+\end{frame}
+
+
+
+% ----------------------------
+\section{Algoritmul SHA256}
+% ----------------------------
+
+\begin{frame}{SHA-256 - Ce este?}
+\begin{itemize}
+  \item SHA-256 este o funcție de hash criptografică care transformă orice mesaj într-o amprentă unică de 256 de biți.
+  \item Este o funcție \textbf{unidirecțională} — nu se poate inversa pentru a afla mesajul original.
+  \item Este folosită pentru securitatea datelor, parole, blockchain, integritate fișiere.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\textwidth]{sha1.jpg}
+\end{center}
+\end{frame}
+
+\begin{frame}{SHA-256 - Pașii algoritmului (1/3)}
+\begin{block}{Pasi:}
+\begin{enumerate}
+  \item \textbf{Convertire în binar:} fiecare caracter este convertit în cod ASCII, apoi în binar.
+  \item \textbf{Padding:} se adaugă un bit \texttt{1}, apoi \texttt{0}-uri până se ajunge la lungimea multiplu de 512 minus 64. Ultimii 64 de biți reprezintă lungimea originală a mesajului.
+  \item \textbf{Împărțire în blocuri:} mesajul este împărțit în blocuri de 512 biți.
+  \item \textbf{Inițializare registre:} 8 registre (H0-H7) sunt inițializate cu valori constante definite de standard.
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{SHA-256 - Pașii algoritmului (2/3)}
+\begin{block}{Pasi:}
+\begin{enumerate}
+  \setcounter{enumi}{4}
+  \item \textbf{Expansiunea mesajului:} fiecare bloc de 512 biți este extins în 64 de cuvinte (W0–W63) de 32 biți folosind funcții logice \texttt{\textbackslash sigma0}, \texttt{\textbackslash sigma1}:
+  \begin{itemize}
+    \item \texttt{\sigma0(x)} = ROTR$^7$(x) $\oplus$ ROTR$^{18}$(x) $\oplus$ SHR$^3$(x)
+    \item \texttt{\sigma1(x)} = ROTR$^{17}$(x) $\oplus$ ROTR$^{19}$(x) $\oplus$ SHR$^{10}$(x)
+    \item Ele detectează modele locale și introduc variație suplimentară în blocuri.
+  \end{itemize}
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{SHA-256 - Pașii algoritmului (3/3)}
+\begin{block}{Pasi:}
+\begin{enumerate}
+  \setcounter{enumi}{5}
+  \item \textbf{Runde de compresie:}
+    \begin{itemize}
+      \item Fiecare rundă implică o valoare constantă \texttt{K[i]} diferită pentru \texttt{i = 0,...,63}.
+      \item Se folosesc funcțiile logice \texttt{Ch}, \texttt{Maj}, \texttt{\textbackslash Sigma0}, \texttt{\textbackslash Sigma1} pentru calcul.
+      \item Se actualizează registrele H cu valorile temporare.
+    \end{itemize}
+  \item \textbf{Rezultat final:} registrele H0–H7 se concatenează pentru a obține hash-ul de 256 biți.
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{Algoritmul vizual}
+\begin{center}
+  \includegraphics[width=0.6\textwidth]{sha.png}
+\end{center}
+\end{frame}
+
+\begin{frame}{SHA-256 - Exemplu }
+\begin{itemize}
+  \item \textbf{Mesaj:} \texttt{"abc"}
+  \item \textbf{Pas 1:} Convertire în binar: \texttt{01100001 01100010 01100011}
+  \item \textbf{Pas 2:} Padding — adaugă 1, apoi 0-uri, apoi lungimea mesajului (24 biți) în binar pe 64 biți
+  \item \textbf{Pas 3:} Se formează un bloc de 512 biți
+  \item \textbf{Pas 4:} Se inițializează registrele H0–H7 cu valori standard:
+    \begin{itemize}
+        \item H0 = 0x6a09e667
+        \item H1 = 0xbb67ae85
+        \item ...
+        \item H7 = 0x5be0cd19
+    \end{itemize}
+  \item \textbf{Pas 5:} Se generează W0–W63
+  \item \textbf{Pas 6:} Se efectuează 64 de runde de compresie cu constante K[i]
+  \item \textbf{Pas 7:} Se concatenează H0–H7 $\Rightarrow$ Hash final:
+  \begin{center}
+    \texttt{ba7816bf8f01cfea414140de5dae2223\\b00361a396177a9cb410ff61f20015ad}
+  \end{center}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{SHA-256 - Utilizări practice}
+\begin{itemize}
+  \item Verificare parole \& autentificare (parole stocate ca hash-uri)
+  \item Blockchain: fiecare bloc are hash-ul său care leagă blocurile între ele
+  \item Detectarea modificărilor în fișiere (integritate)
+  \item Semnături digitale și certificate electronice
+  \item Certificate SSL/TLS pentru conexiuni HTTPS sigure
+  \item Generare ID-uri unice în baze de date
+\end{itemize}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,455 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{pifont}
+\usetheme{Madrid}
+
+\definecolor{visiniu}{rgb}{0.5,0,0.13}
+\setbeamercolor{structure}{fg=visiniu}
+\setbeamercolor{frametitle}{fg=white,bg=visiniu}
+\setbeamercolor{title}{fg=white,bg=visiniu}
+\setbeamercolor{item}{fg=visiniu}
+\setbeamercolor{block title}{fg=white,bg=visiniu}
+\setbeamercolor{block body}{bg=white}
+
+\title[Optimizari Convexe]{Optimizari convexe}
+\author{Daichendt Ioana-Patricia}
+\institute{Facultatea de Calculatoare, UPT}
+\date{Iunie 2025}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Ce sunt optimizarile convexe?}
+\begin{itemize}
+  \item Optimizarea convexa este un subdomeniu al optimizarii matematice unde functia obiectiv si restrictiile sunt convexe.
+  \item O functie este \textbf{convexa} daca: 
+  \[ f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1 - \lambda)f(y), \quad \forall x, y, \lambda \in [0,1] \]
+  \item \textbf{Minimul local = minim global} \ding{51}
+  \item Problemele convexe pot fi rezolvate eficient cu algoritmi deterministici precum gradient descent sau metodele Newton.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplu vizual de functie convexa}
+\begin{center}
+\includegraphics[width=0.8\linewidth]{images.png}
+\end{center}
+\begin{itemize}
+  \item Curba functiei este sub segmentul care uneste doua puncte.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplu matematic: $f(x) = x^2$ }
+\begin{itemize}
+  \item Se iau doua puncte $x = 1$, $y = 3$ si $\lambda = 0.5$.
+  \item Calculam media ponderata: 
+  \[ \lambda x + (1-\lambda)y = 0.5 \cdot 1 + 0.5 \cdot 3 = 2 \]
+  \item Evaluam functia: $f(2) = 2^2 = 4$.
+  \item Calculam media valorilor: 
+  \[ \lambda f(x) + (1-\lambda)f(y) = 0.5 \cdot 1^2 + 0.5 \cdot 3^2 = 0.5 + 4.5 = 5 \]
+  \item Verificare: 
+  \[ f(\lambda x + (1-\lambda)y) = 4 \leq 5 = \lambda f(x) + (1 - \lambda)f(y) \]
+  \item Deci $f(x) = x^2$ este convexa \ding{51}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Proprietati matematice }
+\begin{itemize}
+  \item \textbf{Set convex:} 
+  \[ x,y \in C, \lambda \in [0,1] \Rightarrow \lambda x + (1-\lambda)y \in C \]
+  \item \textbf{Functie strict convexa:} Inegalitatea este stricta pentru $x \neq y$.
+  \item \textbf{Gradient:} Daca $f$ este convexa si derivabila: 
+  \[ f(y) \geq f(x) + \nabla f(x)^T(y - x) \]
+  \item \textbf{Hessiana:} Daca $f$ este de doua ori derivabila: 
+  \[ \nabla^2 f(x) \succeq 0 \Rightarrow f \text{ convexa} \]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Aplicatii in IT ale optimizarii convexe}
+\begin{itemize}
+  \item \textbf{Machine Learning si AI:}
+  \begin{itemize}
+    \item Regresie liniara/logistica: functii de pierdere convexe.
+    \item SVM: problema de optimizare cu margine maxima, convexa.
+    \item Regularizari L1/L2: mentin convexitatea problemei.
+  \end{itemize}
+  \item \textbf{Retele si cloud:}
+  \begin{itemize}
+    \item Optimizare de resurse: alocare banda, energie, rutare.
+  \end{itemize}
+  \item \textbf{Criptografie si securitate:}
+  \begin{itemize}
+    \item Probleme de estimare: analiza convexa in identificarea canalelor.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Regresia liniara si convexitatea}
+\begin{itemize}
+  \item \textbf{Regresia liniara} este o tehnica de invatare automata care cauta o functie liniara ce aproximeaza datele.
+  \item Functia de pierdere (loss function) este de forma:
+  \[ L(w) = \sum_{i=1}^n (w^T x^{(i)} - y^{(i)})^2 \]
+  \item Aceasta este o functie convexa fata de vectorul de coeficienti $w$.
+  \item Optimizarea acesteia se face prin algoritmi eficienti: gradient descent, normal equation etc.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplu: Regresie liniara }
+\begin{itemize}
+  \item Avem date: $x = [1, 2, 3]$, $y = [2, 4, 6]$.
+  \item Alegem modelul: $y = wx$ (fara bias pentru simplitate)
+  \item Functia de pierdere: 
+  \[ L(w) = (w \cdot 1 - 2)^2 + (w \cdot 2 - 4)^2 + (w \cdot 3 - 6)^2 \]
+  \item Derivam si minimizam: 
+  \[ \frac{dL}{dw} = 2(w - 2) + 4(w - 2) + 6(w - 2) = 12(w - 2) \Rightarrow w = 2 \]
+  \item Solutia optima: $w = 2$, cu pierdere minima $L(2) = 0$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{SVM - Suport Vector Machine si convexitatea}
+\begin{itemize}
+  \item \textbf{Support Vector Machine (SVM)} este un algoritm de clasificare binara.
+  \item Ideea este de a gasi o hiperplan care separa doua clase cu o marja maxima.
+  \item Problema de optimizare este:
+  \[ \min_{w,b} \ \frac{1}{2}\|w\|^2 \quad \text{subject to} \quad y^{(i)}(w^T x^{(i)} + b) \geq 1 \quad \forall i \]
+  \item Este o problema convexa deoarece functia obiectiv $\|w\|^2$ este convexa si restrictiile sunt liniare.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{SVM - Vizualizare si interpretare }
+\begin{itemize}
+  \item Hiperplanul este linia care separa clasele, definit de $w^T x + b = 0$.
+  \item \textbf{Support vectors} sunt punctele cele mai apropiate de hiperplan.
+  \item Obiectivul este sa maximizam marja $\Rightarrow$ echivalent cu minimizarea $\frac{1}{2}\|w\|^2$.
+  \item Se folosesc metode ca Lagrange multipliers si optimizare duala pentru rezolvarea problemei.
+  \item SVM este robust si are aplicatii in recunoasterea imaginilor, detectarea spamului, bioinformatica etc.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{SVM - Exemplu (1/3)}
+\textbf{Date de intrare:}
+\begin{itemize}
+  \item Doua puncte in plan: $x^{(1)} = [2, 2]$ si $x^{(2)} = [4, 4]$
+  \item Etichete: $y^{(1)} = 1$, $y^{(2)} = -1$
+\end{itemize}
+\textbf{Obiectiv:} gasirea unui hiperplan separator $w^T x + b = 0$ care maximizeaza marja.
+\end{frame}
+
+\begin{frame}{SVM - Exemplu (2/3)}
+\textbf{Formularea problemei:}
+\begin{itemize}
+  \item Functia obiectiv: \( \min \frac{1}{2} \|w\|^2 \)
+  \item Restrictii: $y^{(i)} (w^T x^{(i)} + b) \geq 1$ pentru $i=1,2$
+\end{itemize}
+\textbf{Metoda Lagrange:}
+\[ \mathcal{L}(w, b, \alpha) = \frac{1}{2}\|w\|^2 - \sum_{i=1}^{n} \alpha_i \left[y^{(i)}(w^T x^{(i)} + b) - 1\right] \]
+\end{frame}
+
+\begin{frame}{SVM - Exemplu complet (3/3)}
+\textbf{Derivare si rezolvare:}
+\begin{itemize}
+  \item Derivam $\mathcal{L}$ fata de $w$ si $b$, egalam cu 0:
+  \[ \frac{\partial \mathcal{L}}{\partial w} = w - \sum \alpha_i y^{(i)} x^{(i)} = 0 \Rightarrow w = \sum \alpha_i y^{(i)} x^{(i)} \]
+  \[ \frac{\partial \mathcal{L}}{\partial b} = - \sum \alpha_i y^{(i)} = 0 \]
+  \item Alegem $\alpha_1 = \alpha_2 = 0.5$, calculam $w = \alpha_1 y^{(1)} x^{(1)} + \alpha_2 y^{(2)} x^{(2)}$
+  \item $w = 0.5 \cdot 1 \cdot [2,2] + 0.5 \cdot (-1) \cdot [4,4] = [1,1] - [2,2] = [-1,-1]$
+  \item Alegem $b$ astfel incat $y^{(1)}(w^T x^{(1)} + b) = 1$ \Rightarrow $1((-1)\cdot2 + (-1)\cdot2 + b) = 1$ \Rightarrow $b = 7$
+  \item Hiperplanul: $-x_1 - x_2 + 7 = 0$
+\end{itemize}
+\textbf{Rezultat:} separare corecta intre cele doua puncte.
+\end{frame}
+
+
+\begin{frame}{Aplicatii in criptografie}
+\begin{itemize}
+  \item In criptografie, optimizarea convexa ajuta la:
+  \begin{itemize}
+    \item analiza robustetei algoritmilor criptografici;
+    \item gasirea cheilor optime prin metode eficiente;
+    \item minimizarea erorilor in coduri criptografice (ex. coduri LDPC);
+    \item modelarea atacurilor ca probleme de optimizare;
+    \item imbunatatirea performantelor in criptografie post-quantica.
+  \end{itemize}
+  \item Problemele criptografice pot fi formulate ca probleme de optimizare (ex: optimizarea functiilor obiectiv in schemele de criptare).
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Problema generala convexa in criptografie}
+\textbf{Formularea generala:}
+\[ \min_{x \in \mathbb{R}^n} f(x) \quad \text{s.a.} \quad g_i(x) \leq 0, \quad Ax = b \]
+\begin{itemize}
+  \item $f(x)$ – functie convexa (ex. eroare in estimarea cheii);
+  \item $g_i(x)$ – restrictii (ex. limite pe valori);
+  \item $Ax = b$ – egalitati (ex. dependente liniare).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Utilizare in criptosisteme moderne}
+\begin{itemize}
+  \item \textbf{Sisteme homomorfice:} functii criptate pot fi optimizate fara decriptare.
+  \item \textbf{ZKP (zero-knowledge proofs):} folosesc relaxari convexe pentru verificari eficiente.
+  \item \textbf{Criptografie federata:} optimizarea functiei globale distribuite.
+  \item \textbf{Generarea de chei optimizata:} alegerea parametrilor optimi pentru criptosisteme.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Vizualizare geometrica}
+\begin{center}
+  \includegraphics[width=0.6\textwidth]{conv.png}
+\end{center}
+\end{frame}
+
+\begin{frame}{Exemplu - Criptanaliza prin regresie convexa}
+\textbf{Scop:} Aflarea cheii secrete folosind date de consum electric (side-channel).
+
+\begin{itemize}
+  \item Se presupune ca bitii cheii influenteaza consumul de curent (vector $x_i$ pentru fiecare masuratoare).
+  \item Se aplica regresie logistica convexa:
+  \[ \min_w \; \sum_{i=1}^{n} \log(1 + e^{-y_i w^T x_i}) + \lambda \|w\|_1 \]
+  \item \textbf{Obiectiv:} identificarea coeficientilor $w$ relevanti ce corespund bitilor cheii.
+\end{itemize}
+
+\textbf{Algoritm: ISTA sau FISTA (descent de gradient cu penalizare L1).}
+\end{frame}
+
+\begin{frame}{Exemplu - Identificarea cheii }
+\begin{enumerate}
+  \item Colecteaza date de consum electric pentru $n$ rulari.
+  \item Fiecare masuratoare devine vector $x_i$.
+  \item Se asociaza $y_i$ in functie de ipoteza de bit (ex. 1 daca bitul e 1, -1 altfel).
+  \item Se rezolva problema de optimizare convexa pentru $w$.
+  \item Bitii corespondenti coeficientilor $w$ mari sunt cei probabili ai cheii.
+\end{enumerate}
+\end{frame}
+
+
+\begin{frame}{Exemplu 2 - Optimizare convexa pentru generarea de chei (idee generala)}
+\textbf{Scop:} Alegerea parametrilor $p$, $q$, $g$ intr-un algoritm criptografic (ex: DSA) pentru a maximiza securitatea si performanta.
+
+\begin{itemize}
+  \item Functie obiectiv: maximizarea entropiei cheii sau minimizarea coliziunilor in generare.
+  \item Restrictii:
+  \begin{itemize}
+    \item $p$ si $q$ trebuie sa fie primi, $q$ divide $p-1$;
+    \item $g = h^{(p-1)/q} \mod p$ trebuie sa fie generator.
+  \end{itemize}
+  \item Optimizare:
+  \begin{itemize}
+    \item Se defineste $f(p,q) = -H(key)$, unde $H$ este entropia estimata a cheii;
+    \item Se folosesc metode de optimizare neliniara cu restrictii;
+    \item Se aplica relaxari semidefinite pentru a aproxima primalitatea.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplu 2: generarea parametrilor DSA}
+\begin{enumerate}
+  \item \textbf{Obiectiv:} maximizarea entropiei entropiei unei chei DSA.
+  \item \textbf{Pasul 1:} Se alege un interval pentru $p$ (ex. 512-1024 biți), apoi se verifica primalitatea.
+  \item \textbf{Pasul 2:} Se cauta $q$ prim astfel incat $q$ divide $p-1$.
+  \item \textbf{Pasul 3:} Se alege $h$ aleator, si se calculeaza $g = h^{(p-1)/q} \mod p$. Se verifica daca $g > 1$.
+  \item \textbf{Pasul 4:} Se estimeaza entropia generata de parametrii si se itereaza pentru maximizare.
+  \item \textbf{Pasul 5:} Se selecteaza configuratia care maximizeaza entropia $H(key)$ sau minimizeaza riscul de coliziune.
+\end{enumerate}
+\textbf{Rezultat:} Un set de parametri $p$, $q$, $g$ optimizat pentru securitate maxima si generare eficienta.
+\end{frame}
+
+\begin{frame}{Gradient Descent – metodă de optimizare}
+\begin{itemize}
+  \item \textbf{Gradient Descent} este un algoritm iterativ de optimizare folosit pentru a minimiza funcții.
+  \item Pentru o funcție derivabilă $f(x)$, actualizarea se face astfel:
+  \[
+  x_{k+1} = x_k - \alpha \cdot \nabla f(x_k)
+  \]
+  unde $\alpha$ este rata de învățare (learning rate).
+  \item Dacă $f(x)$ este convexă, atunci gradient descent converge către minimul global.
+  \item Exemplu: pentru $f(x) = x^2$, avem $\nabla f(x) = 2x$, iar iterativ:
+  \[
+  x_{k+1} = x_k - 0.1 \cdot 2x_k = x_k(1 - 0.2)
+  \Rightarrow \text{convergență geometrică spre 0.}
+  \]
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}[fragile]{Cod Python – Gradient Descent pentru $f(x) = x^2$}
+\scriptsize
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Functia si derivata
+f = lambda x: x**2
+df = lambda x: 2*x
+
+x_vals = [3]
+alpha = 0.1
+
+for _ in range(10):
+    x_new = x_vals[-1] - alpha * df(x_vals[-1])
+    x_vals.append(x_new)
+
+# Plot
+x = np.linspace(-4, 4, 100)
+y = f(x)
+plt.plot(x, y, label="f(x) = x^2")
+plt.plot(x_vals, [f(xi) for xi in x_vals], 'ro--', label="Gradient Descent")
+plt.legend()
+plt.title("Gradient Descent pe f(x)")
+plt.show()
+\end{verbatim}
+\end{frame}
+
+\begin{frame}{Vizualizare – Gradient Descent}
+\begin{center}
+  \includegraphics[width=0.9\linewidth]{gradient_descent.png}
+\end{center}
+\end{frame}
+
+\begin{frame}{Gradient Descent – Pașii }
+\textbf{Exemplu cu $f(x) = x^2$, $\alpha = 0.1$, $x_0 = 3$}
+\begin{enumerate}
+  \item \textbf{Pasul 0:} $x_0 = 3$, $f'(x_0) = 2 \cdot 3 = 6$ 
+  \[x_1 = x_0 - 0.1 \cdot 6 = 2.4\]
+  \item \textbf{Pasul 1:} $f'(x_1) = 2 \cdot 2.4 = 4.8$
+  \[x_2 = 2.4 - 0.1 \cdot 4.8 = 1.92\]
+  \item \textbf{Pasul 2:} $f'(x_2) = 2 \cdot 1.92 = 3.84$
+  \[x_3 = 1.92 - 0.1 \cdot 3.84 = 1.536\]
+  \item \textbf{Pasul 3:} $f'(x_3) = 2 \cdot 1.536 = 3.072$
+  \[x_4 = 1.536 - 0.1 \cdot 3.072 = 1.2288\]
+\end{enumerate}
+\textbf{Observatie:} La fiecare pas ne apropiem tot mai mult de minimul global $x = 0$.
+\end{frame}
+
+
+\begin{frame}{Gradient Descent – Pași vizuali}
+\only<1>{
+  \begin{center}
+    \includegraphics[width=0.75\linewidth]{gd_step_1.png}
+    \vspace{0.5em}
+    
+    \textit{Pasul 1: $x_1 = 3 - 0.1 \cdot 2 \cdot 3 = 2.4$}
+  \end{center}
+}
+\only<2>{
+  \begin{center}
+    \includegraphics[width=0.75\linewidth]{gd_step_2.png}
+    \vspace{0.5em}
+    
+    \textit{Pasul 2: $x_2 = 2.4 - 0.1 \cdot 2 \cdot 2.4 = 1.92$}
+  \end{center}
+}
+\only<3>{
+  \begin{center}
+    \includegraphics[width=0.75\linewidth]{gd_step_3.png}
+    \vspace{0.5em}
+    
+    \textit{Pasul 3: $x_3 = 1.92 - 0.1 \cdot 2 \cdot 1.92 = 1.536$}
+  \end{center}
+}
+\end{frame}
+
+
+
+
+\begin{frame}[fragile]{Gradient Descent – Pași  în Python}
+\scriptsize
+\begin{verbatim}
+import numpy as np
+
+# Functia si derivata
+f = lambda x: x**2
+df = lambda x: 2*x
+
+# Initializare
+x_vals = [3]
+alpha = 0.1
+
+# Pas 1:
+x0 = x_vals[-1]         # 3.0
+grad0 = df(x0)          # 2*3 = 6
+x1 = x0 - alpha * grad0 # 3 - 0.1*6 = 2.4
+x_vals.append(x1)
+
+# Pas 2:
+grad1 = df(x1)          # 2*2.4 = 4.8
+x2 = x1 - alpha * grad1 # 2.4 - 0.1*4.8 = 1.92
+x_vals.append(x2)
+
+# Pas 3:
+grad2 = df(x2)          # 2*1.92 = 3.84
+x3 = x2 - alpha * grad2 # 1.92 - 0.1*3.84 = 1.536
+x_vals.append(x3)
+
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}{ISTA – Iterative Shrinkage-Thresholding Algorithm}
+\begin{itemize}
+  \item Se aplică pentru optimizarea funcțiilor de forma:
+  \[
+  \min_w \; \underbrace{\|Xw - y\|^2}_{\text{pierdere convexă}} + \lambda \underbrace{\|w\|_1}_{\text{regularizare L1}}
+  \]
+  \item Iterația ISTA:
+  \[
+  w_{k+1} = \text{soft}(w_k - \alpha \nabla f(w_k), \alpha \lambda)
+  \]
+  \item Operatorul \textbf{soft-thresholding}:
+  \[
+  \text{soft}(z, \tau) = \text{sign}(z) \cdot \max(|z| - \tau, 0)
+  \]
+  \item Reduce coeficienții mici la 0 ⇒ învățare sparse.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Cod Python – ISTA}
+\scriptsize
+\begin{verbatim}
+def soft_threshold(z, t):
+    return np.sign(z) * np.maximum(np.abs(z) - t, 0)
+
+w = np.zeros(d)
+alpha = 1 / np.linalg.norm(X, ord=2)**2
+lmbda = 0.1
+
+for _ in range(10):
+    grad = X.T @ (X @ w - y)
+    w = soft_threshold(w - alpha * grad, alpha * lmbda)
+\end{verbatim}
+\end{frame}
+
+
+\begin{frame}{Vizualizare – ISTA}
+\begin{center}
+  \includegraphics[width=0.85\linewidth]{ista_evolution.png}
+\end{center}
+\begin{itemize}
+  \item Evoluția coeficienților în timp (doar primii 10 afișați).
+  \item Unii converg la 0 - sparsitate obținută cu regularizare L1.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+\begin{frame}{Concluzie}
+\begin{itemize}
+  \item Convexitatea este o proprietate puternica ce permite garantii in optimizare.
+  \item In IT, este coloana vertebrala a multor algoritmi de invatare automata.
+  \item In matematica, asigura unicitate, continuitate si stabilitate a solutiilor.
+\end{itemize}
+\end{frame}
+
+
+
+\end{document}

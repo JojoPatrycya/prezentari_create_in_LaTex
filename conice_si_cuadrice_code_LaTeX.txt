@@ -1,0 +1,707 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[romanian]{babel}
+\usepackage{amsmath, amssymb, graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{hyperref}
+
+\usepackage{xcolor}
+\usepackage{sectsty}
+\usepackage{titlesec}
+\sectionfont{\fontsize{20}{24}\selectfont\color{magenta}}
+\subsectionfont{\fontsize{18}{20}\selectfont\color{magenta}}
+\renewcommand\normalsize{\fontsize{14}{18}\selectfont}
+
+\titleformat{\paragraph}[runin]{\normalfont\bfseries}{}{0em}{}
+
+\title{\textcolor{magenta}{Referat: Conice și Cuadrice – Geometrie2}}
+\author{Daichendt Ioana-Patricia}
+\date{\today}
+
+\begin{document}
+
+\begin{titlepage}
+  \newgeometry{top=3cm,bottom=3cm,left=2.5cm,right=2.5cm}
+  \centering
+  \vspace*{5cm}
+  {\Huge\bfseries\textcolor{magenta}{Referat} \\[0.5cm]}
+  {\LARGE\textcolor{magenta}{Conice și Cuadrice – Geometrie2} \\[2cm]}
+  {\Large\textbf{Autor:} Daichendt Ioana-Patricia \\[0.5cm]}
+  {\Large\textcolor{magenta}{Facultatea de Matematică și Informatică, Matematica}}
+  \vfill
+  \restoregeometry
+\end{titlepage}
+\tableofcontents
+\newpage
+
+
+\section{Capitolul 1 – Conice}
+
+\subsection{1.1 Ecuația generală a unei conice}
+Conicele sunt curbe algebrice de gradul al doilea în planul euclidian $\mathbb{R}^2$, definite ca locuri geometrice ale punctelor ale căror coordonate satisfac o ecuație polinomială de forma:
+\[
+a_{11}x^2 + 2a_{12}xy + a_{22}y^2 + 2a_{10}x + 2a_{20}y + a_{00} = 0,
+\]
+unde coeficienții $a_{ij}$ sunt numere reale, iar cel puțin unul dintre coeficienții termenilor pătratici ($a_{11}$, $a_{12}$, $a_{22}$) este nenul.
+
+Această relație poate fi rescrisă într-o formă compactă matricială:
+\[
+\mathbf{X}^T A \mathbf{X} + 2 \mathbf{B}^T \mathbf{X} + a_{00} = 0,
+\]
+cu:
+\[
+\mathbf{X} = \begin{pmatrix} x \\ y \end{pmatrix}, \quad A = \begin{pmatrix} a_{11} & a_{12} \\ a_{12} & a_{22} \end{pmatrix}, \quad \mathbf{B} = \begin{pmatrix} a_{10} \\ a_{20} \end{pmatrix}.
+\]
+
+În această formă, $\mathbf{X}^T A \mathbf{X}$ reprezintă componenta pătratică ce determină natura conicei, în timp ce $2 \mathbf{B}^T \mathbf{X}$ și termenul constant $a_{00}$ influențează poziția sa în plan.
+
+Reprezentarea matricială permite folosirea unor metode algebrice precum diagonalizarea matricei $A$ (rotire de axă) și translația coordonatelor (mutarea originii) pentru a aduce ecuația la o formă canonică simplificată. Prin aceste transformări, orice conică poate fi echivalentă cu o elipsă, o hiperbolă sau o parabolă, făcând mai ușoară analiza și clasificarea geometrică a acesteia.
+
+Procesul implică determinarea valorilor și vectorilor proprii ai matricei simetrice $A$, urmată de rotirea axelor de coordonate astfel încât forma pătratică să devină diagonală. Apoi, printr-o translație adecvată a originii sistemului de axe, se elimină termenii liniari, obținându-se astfel forma standard a conicei.
+
+
+
+\newpage
+\subsection{1.2 Clasificarea conicelor și metode de reducere la formă canonică}
+Studiul conicelor implică analiza unei familii de curbe algebrice de gradul al doilea, iar clasificarea acestora poate fi realizată riguros prin metode analitice. În special, prin intermediul matricii asociate formei pătratice și al unor caracteristici structurale, conicele pot fi reduse la forme standard, ceea ce facilitează identificarea tipului geometric.
+
+\paragraph{Concepte fundamentale}
+Fie o conică dată de ecuația:
+\[
+H(x, y) = a_{11}x^2 + 2a_{12}xy + a_{22}y^2 + 2a_{10}x + 2a_{20}y + a_{00} = 0.
+\]
+Prin asocierea acestei expresii unei matrici simetrice $A$ și unui vector coloană $\mathbf{B}$, se obține scrierea matricială:
+\[
+H(x, y) = \mathbf{X}^T A \mathbf{X} + 2 \mathbf{B}^T \mathbf{X} + a_{00},
+\]
+unde $\mathbf{X} = \begin{pmatrix} x \\ y \end{pmatrix}$, $A = \begin{pmatrix} a_{11} & a_{12} \\ a_{12} & a_{22} \end{pmatrix}$ și $\mathbf{B} = \begin{pmatrix} a_{10} \\ a_{20} \end{pmatrix}$.
+
+\paragraph{Invarianți și interpretarea lor geometrică}
+Pentru a clasifica conicele fără a face direct schimbări de variabile, se pot folosi invarianți ai ecuației de gradul doi:
+\begin{itemize}
+  \item $I = a_{11} + a_{22}$ — urma matricei $A$, oferă o măsură a tendinței generale a curburii;
+  \item $\delta = a_{11}a_{22} - a_{12}^2$ — determinantul lui $A$, controlează semidefinititudinea;
+  \item $\Delta$ — determinantul matricei extinse $D = \begin{pmatrix} A & \mathbf{B} \\ \mathbf{B}^T & a_{00} \end{pmatrix}$, permite identificarea cazurilor degenerative.
+\end{itemize}
+Acești invarianți sunt folosiți pentru a obține clasificarea conicei fără să fie necesară trasarea grafică sau o analiză geometrică vizuală.
+
+\paragraph{Clasificare izometrică}
+Pe baza semnului lui $\delta$ și a valorilor proprii ale lui $A$, conicele se împart în:
+\begin{itemize}
+  \item \textbf{Elipsă:} $\delta > 0$ și valorile proprii au același semn.
+  \item \textbf{Hiperbolă:} $\delta < 0$ și valorile proprii au semne opuse.
+  \item \textbf{Parabolă:} $\delta = 0$, ceea ce implică existența unei direcții de curbură nulă.
+  \item \textbf{Cazuri degenerative:} $\Delta = 0$, ceea ce înseamnă reducerea la un punct, o dreaptă sau o pereche de drepte.
+\end{itemize}
+Această clasificare este numită izometrică pentru că se bazează doar pe mărimi invariante la rotații și translații — adică transformări izometrice ale planului.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{toate.png}
+\end{center}
+
+\textbf{Teoremă (Clasificarea izometrică a conicelor):} 
+\textit{Două conice sunt izometric echivalente dacă și numai dacă determinanții și semnătura formei pătratice asociate sunt identici.} 
+Aceasta înseamnă că natura conicei nu se modifică în urma unei schimbări de sistem de axe realizată printr-o izometrie (rotație, translație).
+
+\textbf{Observație:} Determinantul formei pătratice ($\delta$) joacă un rol central: el indică dacă forma este definită pozitiv (elipsă), indefinită (hiperbolă) sau semi-definită (parabolă). Determinantul extins $\Delta$ permite, de asemenea, diferențierea între conici proprii și cazuri degenerative.
+
+\textbf{Exemplu ilustrativ pentru clasificare:}
+Fie ecuația:
+\[ 3x^2 + 4xy + 3y^2 - 6x + 8y + 1 = 0. \]
+Pentru a o analiza:
+\begin{itemize}
+  \item Matricea asociată formei pătratice este $A = \begin{pmatrix} 3 & 2 \\ 2 & 3 \end{pmatrix}$;
+  \item Calculăm: $\delta = 3 \cdot 3 - 2^2 = 9 - 4 = 5 > 0$;
+  \item Conica este o elipsă (deoarece $\delta > 0$ și nu este degenerată);
+  \item Se poate verifica că $\Delta \neq 0$, deci conica este proprie, nu degenerată.
+\end{itemize}
+Aceasta confirmă clasificarea izometrică ca fiind o elipsă.
+
+\paragraph{Reducerea la forma canonică – metodă generală}
+Prin diagonalizarea matricei $A$ și eliminarea termenilor liniari printr-o translație a originii, obținem forma canonică a conicei. Acest lucru presupune:
+\begin{enumerate}
+  \item Calculul valorilor și vectorilor proprii ai lui $A$;
+  \item Schimbarea bazei astfel încât matricea $A$ să devină diagonală (fără termen $xy$);
+  \item Translație pentru a elimina vectorul $\mathbf{B}$ și a centra conica.
+\end{enumerate}
+Forma canonică permite identificarea clară a axelor de simetrie și a tipului conicei.
+
+\paragraph{Exemple concrete}
+\textbf{1. Elipsă:} Să analizăm ecuația:
+\[ 4x^2 + 9y^2 = 36. \]
+Impartim cu 36:
+\[ \frac{x^2}{9} + \frac{y^2}{4} = 1. \]
+Aceasta este forma canonică a unei elipse centrate în origine, cu semiaxe de lungime $a = 3$ și $b = 2$.
+Este o elipsă deoarece coeficienții termenilor pătratici sunt pozitivi și nu există termen de tip $xy$ sau liniar. Matricea asociată este:
+\[
+A = \begin{pmatrix} 4 & 0 \\ 0 & 9 \end{pmatrix}, \quad \delta = 36 > 0.
+\]
+
+\textbf{2. Hiperbolă:} Fie ecuația:
+\[ x^2 - y^2 = 1. \]
+Forma sa canonică este evidentă și indică o hiperbolă cu axele de simetrie paralele cu axele coordonatelor. Asimptotele sunt date de ecuațiile:
+\[ y = \pm x. \]
+Determinantul matricei asociate este negativ:
+\[
+A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \quad \delta = -1 < 0.
+\]
+
+\textbf{3. Parabolă:} Considerăm:
+\[ y^2 = 4x \Rightarrow y^2 - 4x = 0. \]
+Este o parabolă cu axa de simetrie pe direcția $x$. Matricea asociată:
+\[
+A = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}, \quad \delta = 0. \]
+Așadar, unul dintre coeficienții termenilor pătratici este nul, ceea ce înseamnă că forma pătratică nu este definită pe toate direcțiile — criteriu clar pentru parabolă.
+
+\textbf{4. Caz degenerat:} Ecuația:
+\[ x^2 - y^2 = 0 \Rightarrow (x - y)(x + y) = 0. \]
+Descrie două drepte concurente care se intersectează în origine, și deci nu formează o curbă continuă. Matricea asociată:
+\[
+A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \quad \Delta = 0.
+\]
+
+\paragraph{Alte observații utile}
+Pe lângă clasificarea prin invarianți, analiza tipului de simetrie oferă o perspectivă geometrică utilă:
+\begin{itemize}
+  \item Conicele cu centru (elipsa și hiperbola) admit simetrie de rotație față de un punct;
+  \item Parabola are o axă de simetrie, dar nu centru;
+  \item Poziția și orientarea axelor de simetrie pot fi deduse din vectorii proprii ai lui $A$.
+\end{itemize}
+
+
+
+
+
+\newpage
+\subsection{1.3 Reprezentări grafice și studii individualizate ale conicelor}
+Fiecare tip de conică prezintă un comportament geometric distinct, care poate fi evidențiat atât analitic, cât și grafic. Reprezentarea vizuală a conicelor ajută la înțelegerea simetriilor, poziției axelor, existenței centrului, precum și a domeniului de definiție.
+
+\paragraph{Elipsa}
+Elipsa este o curbă algebrică de ordinul al doilea cu simetrie dublă, ce apare în contexte variate: geometrie pură, astronomie (orbitele planetelor), optică, inginerie etc. Definiția geometrică implică două focare $F_1$ și $F_2$:
+\[
+\text{Elipsa} = \{P \in \mathbb{R}^2 \mid PF_1 + PF_2 = 2a\}.
+\]
+Ecuația canonică este:
+\[
+\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1, \quad \text{cu } a > b > 0.
+\]
+Proprietăți principale:
+\begin{itemize}
+  \item Este o curbă închisă, simetrică față de ambele axe de coordonate;
+  \item Axa mare are lungimea $2a$ și definește direcția principală a elipsei;
+  \item Focarele sunt situate la distanța $c = \sqrt{a^2 - b^2}$ față de centru, de-a lungul axei mari;
+  \item Excentricitatea $e = \frac{c}{a} \in (0, 1)$ — mai mică decât 1, caracterizează cât de aplatizată este forma;
+  \item Aria elipsei este $A = \pi ab$;
+  \item Când $a = b$, elipsa devine cerc — caz particular cu simetrie circulară perfectă.
+\end{itemize}
+În aplicații, elipsa modelează orbite planetare (prima lege a lui Kepler), traiectorii optice (sistemele de oglinzi) și mișcări pendulare eliptice.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{elipsa_optic.png}
+\end{center}
+
+\paragraph{Hiperbola}
+Hiperbola este o conică deschisă formată din două ramuri, fiecare simetrică față de centrul comun. Este definită geometric ca locul punctelor pentru care diferența distanțelor față de două focare fixe este constantă:
+\[
+\text{Hiperbola} = \{P \in \mathbb{R}^2 \mid |PF_1 - PF_2| = 2a\}.
+\]
+Forma canonică standard este:
+\[
+\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1,
+\]
+cu focarele pe axa Ox. Pentru focare pe axa Oy, ecuația devine:
+\[
+\frac{y^2}{b^2} - \frac{x^2}{a^2} = 1.
+\]
+Caracteristici cheie:
+\begin{itemize}
+  \item Ramurile se extind la infinit, spre deosebire de elipsă care este limitată;
+  \item Fiecare ramură este ghidată de două asimptote, drepte date de $y = \pm \frac{b}{a}x$;
+  \item Focarele se află la $c = \sqrt{a^2 + b^2}$ față de centru, iar excentricitatea este $e = \frac{c}{a} > 1$;
+  \item Aria regiunii dintre ramuri nu este finită — hiperbola nu închide o zonă;
+  \item În geometria proiectivă, hiperbola este dualul elipsei în raport cu axele sale.
+\end{itemize}
+Aplicațiile includ oglinzi hiperbolice în astronomie, propagarea undelor și chiar interpretări ale spațiului-timp în teoria relativității restrânse.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{hiperbola_optic1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{hiperbola_optic2.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{hiperbola_optic3.png}
+\end{center}
+
+\paragraph{Parabola}
+Parabola este un caz de conică ce apare când planul de secțiune este paralel cu generatoarea conului. Geometric, este locul punctelor echidistante față de un punct fix (focar) și o dreaptă (directrică):
+\[
+\text{Parabola} = \{P \in \mathbb{R}^2 \mid PF = PD \}.
+\]
+Ecuația standard este:
+\[
+y^2 = 2px,
+\]
+unde $p$ reprezintă distanța focală, adică distanța de la vârf la focar și de la vârf la directrică.
+
+Caracteristici importante:
+\begin{itemize}
+  \item Este o curbă deschisă cu o singură ramură;
+  \item Are o axă de simetrie pe direcția $Ox$ (sau $Oy$ dacă ecuația este $x^2 = 2py$);
+  \item Vârful este punctul cel mai apropiat de directrică, iar focarul este la distanța $p/2$ în direcția axei;
+  \item Nu are centru de simetrie (spre deosebire de elipsă și hiperbolă);
+  \item Toate razele paralele cu axa de simetrie care intersectează parabola sunt reflectate spre focar — principiul oglinzilor parabolice.
+\end{itemize}
+Parabolele apar în analiza traiectoriilor sub acțiunea gravitației, în arhitectură (bolți parabolice), precum și în telecomunicații (antene satelit).
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{parabola_optic.png}
+\end{center}
+
+\paragraph{Cazuri degenerative}
+Acestea sunt situații particulare în care conica nu mai reprezintă o curbă propriu-zisă, ci se reduce la:
+\begin{itemize}
+  \item un punct (dacă ambele semiaxe devin zero și nu există termen liniar);
+  \item două drepte concurente (ex: $x^2 - y^2 = 0$ $\Rightarrow$ $x = \pm y$);
+  \item două drepte paralele (ex: $x^2 - 1 = 0 \Rightarrow x = \pm 1$);
+  \item o dreaptă dublă (reprezentată de o ecuație de forma $x^2 = 0$).
+\end{itemize}
+Cazurile degenerative apar adesea când determinantul matricei extinse a conicei este nul ($\Delta = 0$).
+
+\paragraph{Rolul reprezentării grafice în studiul conicelor}
+Prin reprezentare grafică, se pot observa direct:
+\begin{itemize}
+  \item natura simetriei (centrală, axială sau lipsă);
+  \item poziția relativă față de axele de coordonate;
+  \item direcțiile de deschidere sau închidere;
+  \item existența și poziția focarelor sau a directricelor;
+  \item influența coeficienților asupra formei și orientării conicei.
+\end{itemize}
+Aceste observații întăresc concluziile analitice obținute prin calculul invarianților și reducerea la forma canonică.
+
+
+
+
+
+\newpage
+\subsection{1.4 Simetria în geometria conicelor}
+Simetria este una dintre trăsăturile esențiale care diferențiază conicele și oferă indicii clare privind structura lor geometrică. În geometria analitică, simetria unei conice poate fi dedusă fie din dispunerea termenilor în ecuația sa, fie din forma grafică a curbei.
+
+\paragraph{Elipsa — echilibru bilateral complet}
+Elipsa se remarcă printr-o simetrie dublă, atât față de axa mare cât și față de axa mică. Aceste două axe sunt perpendiculare și se intersectează în centrul elipsei:
+\begin{itemize}
+  \item \textbf{Simetrie față de axa focală} — direcția pe care se află cele două focare;
+  \item \textbf{Simetrie față de axa conjugată} — perpendiculară pe axa focală;
+  \item \textbf{Simetrie punctuală} față de centrul elipsei: orice punct $P$ de pe curbă are corespondentul $-P$.
+\end{itemize}
+Această simetrie completă conferă elipsei proprietăți utile în fizică și inginerie (ex: focalizarea undelor).
+
+\textbf{Teoremă:} \textit{Orice elipsă este simetrică față de axele sale principale și față de centru.} Acest fapt rezultă din forma canonică a ecuației și se poate demonstra prin aplicarea transformărilor izometrice în plan.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{elips_sim.png}
+\end{center}
+
+\paragraph{Hiperbola — simetrie în expansiune}
+Hiperbola, deși deschisă, păstrează o organizare simetrică riguroasă:
+\begin{itemize}
+  \item \textbf{Simetrie față de axa reală} — axa pe care se află focarele și centrul;
+  \item \textbf{Simetrie față de axa imaginară} — ortogonală pe axa reală;
+  \item \textbf{Simetrie centrală} față de origine, care este și centrul conicei.
+\end{itemize}
+Cele două ramuri ale hiperbolei sunt reflectate una față de alta prin centrul acesteia, dar și prin ambele axe.
+
+\textbf{Observație:} Hiperbola este singura conică ale cărei asimptote sunt drepte reale, iar aceste asimptote determină direcțiile spre care se apropie ramurile, fără a le atinge.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{hiperbola_sim.png}
+\end{center}
+
+\paragraph{Parabola — direcționalitate unică}
+Parabola diferă fundamental de celelalte conice prin simetria sa parțială:
+\begin{itemize}
+  \item Are \textbf{o singură axă de simetrie}, care trece prin vârf și focar;
+  \item Nu are centru de simetrie: punctele situate pe parabola nu admit perechi simetrice față de un punct fix;
+  \item Orice punct al parabolei reflectat față de axă rămâne pe curbă.
+\end{itemize}
+Această simetrie axială este motivul pentru care parabola este ideală în aplicații unde reflexia direcționată este necesară (ex: antene parabolice).
+
+\textbf{Teoremă:} \textit{Parabola este singura conică ce admite o direcție unică de simetrie, iar orice rază paralelă cu axa de simetrie este reflectată în focar.}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{parab_sim.png}
+\end{center}
+
+\paragraph{Cum deducem simetria din ecuație?}
+Forma ecuației algebrice a conicei oferă indicii despre simetrie:
+\begin{itemize}
+  \item Dacă termenul $xy$ este absent, axele de simetrie sunt paralele cu axele de coordonate;
+  \item Dacă $a_{11} = a_{22}$ și $a_{12} = 0$, elipsa este un cerc, având simetrie radială;
+  \item Dacă apare termenul $xy$, este necesară rotirea sistemului de axe pentru a evidenția simetria;
+  \item Prezența doar a unui termen pătratic indică, în general, o simetrie uniaxială — specifică parabolei.
+\end{itemize}
+
+\textbf{Exemplu:} Să considerăm ecuația $4x^2 + 9y^2 = 36$. Se observă că nu există termen de tip $xy$, ceea ce indică faptul că axele de simetrie sunt paralele cu axele de coordonate. Mai mult, coeficienții termenilor pătratici sunt pozitivi, ceea ce implică o elipsă. Prin împărțirea ambelor părți cu 36, obținem:
+\[ \frac{x^2}{9} + \frac{y^2}{4} = 1. \]
+Aceasta este forma canonică a unei elipse, simetrică față de axele $Ox$ și $Oy$ și față de centru.
+
+\textbf{Observație:} Diagonalizarea matricei asociate formei pătratice transformă orice conică într-o formă fără termen $xy$, ceea ce permite identificarea clară a direcțiilor de simetrie.
+
+\paragraph{Importanța simetriei în interpretarea geometrică}
+Simetria nu este doar o proprietate estetică — ea influențează modul în care curba interacționează cu mediul înconjurător:
+\begin{itemize}
+  \item În optică, simetria determină traiectoriile de reflexie;
+  \item În arhitectură, simetriile conice sunt folosite în structuri și cupole;
+  \item În mecanica orbitală, simetriile eliptice reflectă stabilitatea traiectoriilor.
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\newpage
+\section{Capitolul 2 – Cuadrice}
+
+\subsection{2.1 Ecuația generală și reprezentarea matricială a cuadricelor}
+
+Cuadricele sunt suprafețe de ordinul doi în spațiul tridimensional, reprezentând extinderea noțiunii de conică la spații de dimensiune superioară. În general, acestea sunt descrise algebric prin ecuații de tip polinomial cu termenii de ordin maxim doi:
+\[
+a_{11}x^2 + a_{22}y^2 + a_{33}z^2 + 2a_{12}xy + 2a_{13}xz + 2a_{23}yz + 2a_{10}x + 2a_{20}y + 2a_{30}z + a_{00} = 0,
+\]
+unde coeficienții $a_{ij}$ sunt reali, iar matricea asociată termenilor de ordin doi,
+\[
+A = \begin{pmatrix}
+a_{11} & a_{12} & a_{13} \\
+a_{12} & a_{22} & a_{23} \\
+a_{13} & a_{23} & a_{33}
+\end{pmatrix},
+\]
+este simetrică prin construcție.
+
+Forma compactă matricială a ecuației generale poate fi redată astfel:
+\[
+f(\mathbf{X}) = \mathbf{X}^T A \mathbf{X} + 2\mathbf{B}^T \mathbf{X} + a_{00} = 0,
+\]
+unde vectorii au forma:
+\[
+\mathbf{X} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}, \quad \mathbf{B} = \begin{pmatrix} a_{10} \\ a_{20} \\ a_{30} \end{pmatrix}.
+\]
+
+\paragraph{Aspecte geometrice și interpretări algebrice}
+Caracteristicile esențiale ale unei cuadrice sunt determinate de structura matricei $A$ și a vectorului $\mathbf{B}$:
+\begin{itemize}
+  \item \textbf{Matricea simetrică} $A$ influențează curburile principale ale suprafeței și orientarea acesteia în spațiu;
+  \item \textbf{Vectorul liniar} $\mathbf{B}$ indică poziționarea suprafeței față de sistemul inițial de coordonate;
+  \item Termenul liber $a_{00}$ stabilește poziționarea globală, contribuind la forma specifică a cuadricei.
+\end{itemize}
+
+Prin diagonalizarea matricei $A$ și eliminarea termenilor liniari prin translații corespunzătoare, cuadricele pot fi reprezentate în forme canonice, facilitând astfel clasificarea lor.
+
+\paragraph{Exemple particulare de cuadrice}
+În funcție de structura matricei $A$ și a coeficienților implicați, cuadricele pot avea următoarele forme canonice distincte:
+\begin{itemize}
+  \item \textbf{Elipsoidul} — generalizarea tridimensională a elipsei, o suprafață închisă și limitată;
+  \item \textbf{Hiperboloidul} — suprafață deschisă cu o pânză (o direcție de curbură diferită) sau cu două pânze (direcții opuse ale curburii);
+  \item \textbf{Paraboloidul} — suprafață caracterizată printr-o curbură parabolică, prezentând o singură axă de simetrie evidentă;
+  \item \textbf{Cilindrul pătratic} — caz în care o direcție nu prezintă curbură, suprafața extinzându-se la infinit într-o direcție;
+  \item \textbf{Conul pătratic} — caz particular degenerat, caracterizat de o formă conică infinită.
+\end{itemize}
+
+Studierea acestor cuadrice în formele lor canonice oferă claritate în ceea ce privește comportamentul geometric și proprietățile lor esențiale, aspecte ce vor fi analizate detaliat în continuare.
+
+
+
+\newpage
+\subsection{2.2 Invarianți, aducerea la forma canonică și clasificarea izometrică a cuadricelor}
+
+Pentru clasificarea riguroasă și studiul detaliat al cuadricelor, folosim un set special de caracteristici algebrice numite \textit{invarianți}. Acești invarianți rămân constanți la efectuarea rotațiilor și translațiilor spațiale și sunt esențiali în identificarea formei canonice și a tipului geometric al cuadricelor.
+
+\paragraph{Principalii invarianți ai cuadricelor}
+Invarianții principali care permit clasificarea cuadricelor sunt:
+\begin{itemize}
+  \item \textbf{Urma matricei pătratice} ($I = \text{Tr}(A) = a_{11}+a_{22}+a_{33}$): reflectă curburile globale ale suprafeței;
+  \item \textbf{Determinantul matricei pătratice} ($\delta = \det(A)$): indică dacă forma este definită pozitivă, negativă sau indefinită;
+  \item \textbf{Determinantul matricei extinse} ($\Delta$): determinantul matricii
+\[
+D = \begin{vmatrix}
+a_{11} & a_{12} & a_{13} & a_{10} \\
+a_{12} & a_{22} & a_{23} & a_{20} \\
+a_{13} & a_{23} & a_{33} & a_{30} \\
+a_{10} & a_{20} & a_{30} & a_{00}
+\end{vmatrix},
+\]
+care evidențiază caracterul degenerat sau nedegradat al suprafeței;
+  \item \textbf{Rangul matricei $A$}: stabilește gradul degenerării cuadricelor.
+\end{itemize}
+
+\paragraph{Aducerea la forma canonică}
+Transformarea cuadricei generale la forma canonică implică două etape principale:
+\begin{enumerate}
+  \item \textbf{Diagonalizarea matricei $A$:} prin rotații ortogonale corespunzătoare, termenii încrucișați dispar, iar matricea devine diagonală;
+  \item \textbf{Eliminarea termenilor liniari:} prin translații, vectorul $\mathbf{B}$ este anulat, stabilind astfel centrul cuadricei în originea sistemului translatat.
+\end{enumerate}
+
+Astfel, forma generală devine simplificată la una dintre formele canonice uzuale, facilitând o interpretare geometrică imediată.
+
+\paragraph{Clasificarea izometrică a cuadricelor}
+Pe baza acestor transformări și a invarianților enumerați, cuadricele se clasifică în următoarele clase izometrice:
+\begin{itemize}
+  \item \textbf{Elipsoidul:} suprafață închisă și limitată, formă canonică $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$;
+  \item \textbf{Hiperboloid cu o pânză:} suprafață deschisă, $\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1$;
+  \item \textbf{Hiperboloid cu două pânze:} suprafață formată din două componente separate, $-\frac{x^2}{a^2}-\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$;
+  \item \textbf{Paraboloid eliptic:} curbură parabolică într-o direcție, $\frac{x^2}{a^2}+\frac{y^2}{b^2}=2z$;
+  \item \textbf{Paraboloid hiperbolic:} curbură de semne opuse, $\frac{x^2}{a^2}-\frac{y^2}{b^2}=2z$;
+  \item \textbf{Cilindru pătratic:} suprafață nesfârșită într-o direcție, de exemplu $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$;
+  \item \textbf{Con pătratic:} suprafață degenerată, $\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=0$.
+\end{itemize}
+
+\paragraph{Exemple concrete}
+\textbf{Exemplul 1 (Elipsoid):} Ecuația $9x^2+16y^2+4z^2=144$ se reduce la forma canonică:
+\[\frac{x^2}{16}+\frac{y^2}{9}+\frac{z^2}{36}=1.\]
+
+\textbf{Exemplul 2 (Hiperboloid cu o pânză):} Ecuația $x^2+y^2-z^2=1$ este deja în forma canonică și reprezintă o suprafață deschisă.
+
+\textbf{Exemplul 3 (Paraboloid eliptic):} Ecuația $x^2+y^2=4z$ indică un paraboloid deschis cu vârful în origine și axa de simetrie pe direcția $Oz$.
+
+\textbf{Exemplul 4 (Con pătratic):} Ecuația $x^2+y^2=z^2$ descrie un con pătratic, suprafață degenerată în care curbele de nivel sunt cercuri cu rază proporțională cu înălțimea.
+
+Această abordare detaliată a invarianților și clasificării izometrice permite înțelegerea profundă și riguroasă a naturii geometrice și structurale a cuadricelor, fiind esențială pentru aplicațiile practice și teoretice ulterioare.
+
+
+
+
+\newpage
+\subsection{2.3 Reprezentări grafice și analiză detaliată a claselor de cuadrice}
+
+Studiul geometric al cuadricelor este mult îmbunătățit de reprezentarea grafică explicită, care ajută la clarificarea proprietăților și caracteristicilor fiecărui tip de suprafață. În această secțiune, vom analiza individual principalele clase de cuadrice, prezentând în detaliu proprietățile geometrice distinctive ale acestora și includem mai multe detalii privind forma, simetriile și aplicațiile fiecărei clase.
+
+\paragraph{Elipsoidul}
+Elipsoidul este o suprafață închisă și limitată, definită prin ecuația canonică:
+\[ \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1, \quad a,b,c > 0. \]
+
+Caracteristici suplimentare:
+\begin{itemize}
+  \item Toate secțiunile plane sunt elipse;
+  \item Este generalizarea tridimensională a unei elipse și se reduce la sferă dacă $a=b=c$;
+  \item Apare în fizică în studiul câmpurilor gravitaționale și în astronomie ca formă aproximativă a planetelor și stelelor.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{elipsoid.png}
+\end{center}
+
+\paragraph{Hiperboloidul cu o pânză}
+Forma canonică:
+\[ \frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1. \]
+
+Caracteristici suplimentare:
+\begin{itemize}
+  \item Are două familii distincte de linii directoare rectilinii (generatoare);
+  \item Este utilizat în ingineria structurilor de rezistență, datorită proprietăților mecanice favorabile;
+  \item Secțiunile orizontale sunt elipse, iar secțiunile verticale sunt hiperbole.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{hiperboloid11.png}
+\end{center}
+
+\paragraph{Hiperboloidul cu două pânze}
+Forma canonică:
+\[ -\frac{x^2}{a^2} - \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1. \]
+
+Caracteristici suplimentare:
+\begin{itemize}
+  \item Prezintă un gol central între cele două pânze;
+  \item Se aplică în optică și geometrie analitică pentru proprietățile sale unice de focalizare;
+  \item Secțiunile plane sunt predominant hiperbole, cu excepția anumitor secțiuni speciale care sunt elipse sau cercuri.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{hiperboloid2.png}
+\end{center}
+
+\paragraph{Paraboloidul eliptic}
+Forma canonică:
+\[ \frac{x^2}{a^2} + \frac{y^2}{b^2} = 2z. \]
+
+Caracteristici suplimentare:
+\begin{itemize}
+  \item Toate secțiunile orizontale sunt elipse, iar cele verticale sunt parabole;
+  \item Are aplicații în proiectarea antenelor reflectoare și oglinzilor parabolice datorită proprietăților optice și acustice speciale;
+  \item Prezintă un singur punct de minim (vârful paraboloidului).
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{para_eli.png}
+\end{center}
+
+\paragraph{Paraboloidul hiperbolic}
+Forma canonică:
+\[ \frac{x^2}{a^2} - \frac{y^2}{b^2} = 2z. \]
+
+Caracteristici suplimentare:
+\begin{itemize}
+  \item Este denumit și „șa” datorită formei sale caracteristice;
+  \item Are două direcții diferite de curbură, una pozitivă și alta negativă;
+  \item Utilizat în arhitectură pentru structuri ușoare și rezistente, cum sunt acoperișurile moderne și structurile tensionate.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{para_hiper.png}
+\end{center}
+
+\paragraph{Cilindrul pătratic}
+Forma canonică simplă:
+\[ \frac{x^2}{a^2} + \frac{y^2}{b^2} = 1. \]
+
+Caracteristici suplimentare:
+\begin{itemize}
+  \item Este o suprafață infinită într-o direcție, fără curbură în direcția respectivă;
+  \item Toate secțiunile perpendiculare pe axă sunt identice;
+  \item Are numeroase aplicații industriale, cum ar fi în construcția țevilor și recipientelor de presiune.
+\end{itemize}
+
+\paragraph{Conul pătratic}
+Forma canonică:
+\[ \frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 0. \]
+
+Caracteristici suplimentare:
+\begin{itemize}
+  \item Reprezintă suprafața limită dintre hiperboloizii cu una și două pânze;
+  \item Toate secțiunile sunt conice, în special hiperbole și parabole;
+  \item Este esențial în studiul propagării undelor electromagnetice și al proiecțiilor în geometria proiectivă.
+\end{itemize}
+
+Aceste descrieri detaliate și ilustrații grafice susțin o analiză amănunțită și o înțelegere aprofundată a proprietăților geometrice și a aplicațiilor fiecărei clase principale de cuadrice.
+
+
+
+\newpage
+\subsection{2.4 Elemente de simetrie ale cuadricelor}
+
+Simetria joacă un rol fundamental în analiza geometrică a cuadricelor, influențând atât structura lor internă cât și comportamentul extern, ceea ce facilitează înțelegerea și utilizarea acestor suprafețe în diverse aplicații practice. În această secțiune vom analiza detaliat elementele de simetrie specifice fiecărei clase principale de cuadrice și vom include aspecte suplimentare referitoare la proprietățile de reflexie, simetriile suplimentare și implicațiile lor.
+
+\paragraph{Simetria elipsoidului}
+Elipsoidul prezintă cea mai bogată structură de simetrie dintre cuadrice:
+\begin{itemize}
+  \item Trei plane ortogonale de simetrie, fiecare conținând două dintre axele coordonatelor principale;
+  \item Centrul elipsoidului este punctul de simetrie centrală, orice punct al suprafeței având un corespondent simetric față de acest centru;
+  \item Dacă axele sunt egale ($a=b=c$), simetria este completă, rezultând o sferă cu simetrie infinită față de orice axă ce trece prin centru;
+  \item Proprietăți optice speciale: razele provenind dintr-un focar se reflectă și se întâlnesc în celălalt focar.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{elipsoid_sim.png}
+\end{center}
+
+
+\paragraph{Simetria hiperboloidului cu o pânză}
+Hiperboloidul cu o pânză posedă o simetrie axială complexă:
+\begin{itemize}
+  \item Axă principală de rotație, perpendiculară pe secțiunile eliptice și hiperbolice;
+  \item Două plane ortogonale de simetrie ce conțin axa principală;
+  \item Centrul suprafeței este centru de simetrie față de care punctele opuse pe suprafață sunt perechi simetrice;
+  \item Generatoare rectilinii care conferă suprafeței proprietăți speciale de rezistență structurală.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{hiperb1_sim.png}
+\end{center}
+
+
+\paragraph{Simetria hiperboloidului cu două pânze}
+Hiperboloidul cu două pânze are simetrii distincte:
+\begin{itemize}
+  \item Axă principală care intersectează ambele pânze;
+  \item Pânzele sunt simetrice reciproc în raport cu centrul suprafeței;
+  \item Mai multe plane de simetrie ortogonale;
+  \item Proprietăți optice speciale similare lentilelor divergente.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{hiperb2_ssim.jpg}
+\end{center}
+
+
+\paragraph{Simetria paraboloidului eliptic}
+Simetria paraboloidului eliptic:
+\begin{itemize}
+  \item O singură axă de simetrie, verticală și unică;
+  \item Infinite plane verticale de simetrie ce conțin axa;
+  \item Vârf unic, fără simetrie centrală;
+  \item Proprietăți de focalizare perfecte, utile în aplicațiile de reflectoare și antene.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{para_eli_sim.jpg}
+\end{center}
+
+
+\paragraph{Simetria paraboloidului hiperbolic}
+Simetria paraboloidului hiperbolic:
+\begin{itemize}
+  \item Două plane ortogonale de simetrie ce intersectează în axa principală;
+  \item Lipsa simetriei centrale din cauza formei „în șa”;
+  \item Două direcții distincte și opuse de curbură;
+  \item Rezistență structurală ridicată datorită formei sale, fiind folosit în arhitectură modernă.
+\end{itemize}
+
+
+
+\paragraph{Simetria cilindrului pătratic}
+Simetria cilindrului pătratic este definită prin:
+\begin{itemize}
+  \item Simetrie axială infinită în jurul axei principale;
+  \item Plane infinite de simetrie perpendiculare pe axă;
+  \item Fără simetrie centrală unică, având simetrii în planele perpendiculare pe axă;
+  \item Utilizare în aplicații inginerești datorită ușurinței în fabricație și rezistenței uniforme.
+\end{itemize}
+
+
+
+\paragraph{Simetria conului pătratic}
+Simetria conului pătratic:
+\begin{itemize}
+  \item Axă centrală ce trece prin vârful conului;
+  \item Simetrie axială infinită, fiecare punct având un corespondent simetric rotativ;
+  \item Plane verticale infinite de simetrie;
+  \item Proprietăți optice de direcționare și focalizare, utile în optică și proiectare geometrică.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{con.jpg}
+\end{center}
+
+
+Această analiză detaliată a elementelor de simetrie, incluzând proprietățile suplimentare de focalizare optică și rezistență structurală, conferă o înțelegere cuprinzătoare a fiecărei clase principale de cuadrice și a modului în care acestea pot fi utilizate în aplicații practice din diverse domenii.
+
+\section*{Bibliografie}
+\begin{enumerate}
+  \item L. Ornea, A. Turtoi, \textit{O introducere în geometrie}, Editura Theta, București, 2011.
+  \item I.D. Albu, \textit{Geometrie. Concepte și metode de studiu. Metoda coordonatelor în planul euclidian}, Editura de Vest, 2002.
+  \item I.D. Albu, \textit{Geometrie. Concepte și metode de studiu. Metoda coordonatelor în spațiul euclidian}, Editura de Vest, 2003.
+  \item \url{http://www.math.uaic.ro/~oanacon/depozit/Curs_9.pdf}
+  \item \url{http://www.math.uaic.ro/~oanacon/depozit/Curs_10.pdf}
+  \item \url{https://www.math.uaic.ro/~oanacon/depozit/Curs_11.pdf}
+  \item \url{https://www.math.uaic.ro/~oanacon/depozit/Curs_12.pdf}
+  \item Materialele din platforma de curs – secțiunea „Classroom: CONICE, CUADRICE – VIZUAL”
+\end{enumerate}
+
+\end{document}
